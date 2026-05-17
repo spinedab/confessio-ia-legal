@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Confessio IA — Política de Privacidad</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 760px; margin: 40px auto; padding: 0 20px;
+         background: #0b0d0e; color: #f6efe3; line-height: 1.55; }
+  h1 { color: #c7a15a; border-bottom: 1px solid #c7a15a55; padding-bottom: 8px; }
+  h2 { color: #c7a15a; margin-top: 32px; }
+  a { color: #5bb7a8; }
+  code { background: #202226; padding: 1px 6px; border-radius: 4px; }
+  .meta { color: #b8afa1; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<h1>Política de Privacidad de Confessio IA</h1>
+<p class="meta">Última actualización: 17 de mayo de 2026 · Aplicación: <code>com.confessio.confessio_ia</code> · Disponible en español e inglés (<a href="#en">jump to English</a>).</p>
+
+<h2>1. Quiénes somos</h2>
+<p>Confessio IA es una aplicación móvil para Android desarrollada por el responsable del proyecto Confessio IA. Esta política describe qué datos procesa la app, cómo los procesa y qué control tienes sobre ellos.</p>
+
+<h2>2. Resumen ejecutivo</h2>
+<ul>
+  <li><strong>Por defecto la app es local-first.</strong> El texto que escribes y las respuestas generadas se procesan dentro de tu dispositivo. No se envían a ningún servidor.</li>
+  <li><strong>Cifrado en reposo.</strong> Si guardas una sesión en la "Bóveda privada", se cifra con AES-GCM y la clave queda protegida por Android Keystore.</li>
+  <li><strong>Modo "IA en la nube" (opcional).</strong> Si lo activas en Ajustes y configuras una URL de backend, el texto se envía cifrado en tránsito (HTTPS) a un servidor que tú o el responsable de Confessio IA opera. Ese servidor procesa el texto con el modelo Claude de Anthropic y no almacena tus mensajes más allá del ciclo de la petición.</li>
+  <li><strong>Guardia de crisis.</strong> Si detectamos señales de riesgo crítico (suicidio, daño a otros, abuso a menores, emergencia médica), la respuesta del perfil se reemplaza por información de emergencia. Esto ocurre dentro del dispositivo, antes de cualquier envío.</li>
+  <li><strong>Sin publicidad. Sin trackers. Sin analítica de terceros.</strong></li>
+</ul>
+
+<h2>3. Datos que procesa la app</h2>
+<table style="border-collapse:collapse;width:100%;">
+  <tr style="border-bottom:1px solid #c7a15a55;text-align:left;">
+    <th style="padding:6px 8px;">Categoría</th><th style="padding:6px 8px;">Uso</th><th style="padding:6px 8px;">Dónde queda</th>
+  </tr>
+  <tr><td style="padding:6px 8px;">Texto que escribes (confesiones, dilemas)</td><td style="padding:6px 8px;">Generar la respuesta del perfil.</td><td style="padding:6px 8px;">Solo en el dispositivo. Si activas la nube, se envía al backend que configuraste.</td></tr>
+  <tr><td style="padding:6px 8px;">Sesiones guardadas</td><td style="padding:6px 8px;">Persistencia local opcional.</td><td style="padding:6px 8px;">Cifradas en el dispositivo (AES-GCM). Nunca salen.</td></tr>
+  <tr><td style="padding:6px 8px;">Ajustes (URL del backend, token, preferencia de bloqueo)</td><td style="padding:6px 8px;">Configuración del modo nube.</td><td style="padding:6px 8px;">SharedPreferences local del dispositivo.</td></tr>
+  <tr><td style="padding:6px 8px;">IP y timestamp (cuando usas la nube)</td><td style="padding:6px 8px;">Rate limiting y prevención de abuso.</td><td style="padding:6px 8px;">Solo en el backend. Conteo en memoria, no en disco.</td></tr>
+</table>
+
+<p>La app <strong>no</strong> solicita ubicación, contactos, calendario, cámara, micrófono, biometría (más allá del prompt nativo de desbloqueo de Bóveda que tú actives), datos de salud, ni accede a otros archivos del dispositivo.</p>
+
+<h2>4. Permisos solicitados</h2>
+<ul>
+  <li><code>INTERNET</code> · solo si activas el modo nube.</li>
+  <li><code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code> · solo si activas el bloqueo biométrico de la Bóveda. La huella se evalúa localmente por Android; nosotros no la vemos ni la guardamos.</li>
+  <li><code>SEND</code> intent filter · para recibir texto compartido desde otras apps. No se envía nada hacia el sistema sin tu acción.</li>
+</ul>
+
+<h2>5. Compartir datos con terceros</h2>
+<ul>
+  <li><strong>Modo local (por defecto):</strong> ningún tercero recibe datos.</li>
+  <li><strong>Modo nube (opt-in):</strong> el backend que tú configuras envía la petición al modelo de Anthropic (Claude). Anthropic procesa el texto bajo sus propios términos. Confessio IA solo manda lo estrictamente necesario para generar la respuesta y aplica una guardia de seguridad previa y un auditor posterior.</li>
+  <li>Confessio IA no vende, alquila ni intercambia datos del usuario con anunciantes, brokers ni redes sociales.</li>
+</ul>
+
+<h2>6. Retención y borrado</h2>
+<ul>
+  <li>Las sesiones guardadas en la Bóveda se borran cuando tú las eliminas o pulsas "Quemar bóveda". La acción es irreversible.</li>
+  <li>El backend (cuando se usa) no persiste contenido del usuario. Conteos de rate limit caducan después de un minuto. Los logs operacionales no contienen el texto del usuario.</li>
+  <li>Desinstalar la app elimina todas las sesiones cifradas y todos los ajustes locales.</li>
+</ul>
+
+<h2>7. Menores</h2>
+<p>Confessio IA está diseñada para adultos. No está dirigida a menores de 13 años y no recopila intencionalmente datos de menores. Si eres responsable de un menor y descubres que ha utilizado la app, escríbenos al correo de contacto y eliminaremos cualquier referencia.</p>
+
+<h2>8. Límites obligatorios</h2>
+<p>Confessio IA <strong>no</strong> reemplaza confesión sacramental, terapia psicológica, consulta psiquiátrica, asesoría legal jurisdiccional, asesoría financiera personalizada ni servicios de emergencia. Estas restricciones están integradas en el motor del producto y en su auditor de salida.</p>
+
+<h2>9. Cambios a esta política</h2>
+<p>Si la política cambia materialmente, publicaremos la nueva versión en la misma URL antes de que entre en vigor y actualizaremos la fecha de "Última actualización".</p>
+
+<h2>10. Contacto</h2>
+<p>Para preguntas, ejercer derechos sobre tus datos o reportar un problema, escribe al correo de contacto del listado en Google Play.</p>
+
+<hr style="border:none;border-top:1px solid #c7a15a33;margin:40px 0;">
+
+<a name="en"></a>
+<h1>Confessio IA — Privacy Policy (English)</h1>
+<p class="meta">Last updated: 2026-05-17 · App: <code>com.confessio.confessio_ia</code></p>
+
+<h2>1. Who we are</h2>
+<p>Confessio IA is an Android mobile application developed by the maintainer of the Confessio IA project. This policy describes what data the app processes, how, and what control you have over it.</p>
+
+<h2>2. Executive summary</h2>
+<ul>
+  <li><strong>Local-first by default.</strong> The text you type and the generated replies are processed on your device. Nothing is sent to a server.</li>
+  <li><strong>At-rest encryption.</strong> If you save a session in the "Private vault", it is encrypted with AES-GCM and the key is protected by Android Keystore.</li>
+  <li><strong>"Cloud AI" mode (opt-in).</strong> If you enable it in Settings and configure a backend URL, the text is sent in-transit encrypted (HTTPS) to a server that you or the Confessio IA maintainer operate. That server runs the text through Anthropic's Claude model and does not persist your messages beyond the request cycle.</li>
+  <li><strong>Crisis guard.</strong> If we detect signals of critical risk (suicide, harm to others, child abuse, medical emergency), the profile reply is replaced with emergency information. This happens on the device, before anything is sent out.</li>
+  <li><strong>No advertising. No trackers. No third-party analytics.</strong></li>
+</ul>
+
+<h2>3. Data the app processes</h2>
+<ul>
+  <li>Free-text input (your confessions / dilemmas) — to generate the profile reply. Stays on-device, or goes to the backend you configured if you enabled cloud mode.</li>
+  <li>Saved sessions — encrypted on-device with AES-GCM.</li>
+  <li>Settings (backend URL, token, lock preference) — local SharedPreferences.</li>
+  <li>Backend rate-limit counters (IP + timestamp) — only when you use cloud mode, only on the backend, in memory.</li>
+</ul>
+<p>The app does <strong>not</strong> request location, contacts, calendar, camera, microphone, body data, nor accesses files beyond its own sandbox.</p>
+
+<h2>4. Permissions</h2>
+<ul>
+  <li><code>INTERNET</code> — only when cloud mode is on.</li>
+  <li><code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code> — only when you enable Vault biometric lock. The fingerprint is evaluated locally by Android; we do not see or store it.</li>
+  <li><code>SEND</code> intent filter — to receive text shared from other apps. Nothing leaves the device without your action.</li>
+</ul>
+
+<h2>5. Third parties</h2>
+<ul>
+  <li>Local mode: no third party receives data.</li>
+  <li>Cloud mode (opt-in): the backend you configure forwards the request to Anthropic (Claude). Anthropic processes the text under its own terms. Confessio IA sends only what is strictly necessary, applies a pre-LLM safety guard, and a post-LLM auditor.</li>
+  <li>We do not sell, rent, or trade user data with advertisers, brokers, or social networks.</li>
+</ul>
+
+<h2>6. Retention</h2>
+<ul>
+  <li>Vault sessions are deleted when you delete them or hit "Burn vault" (irreversible).</li>
+  <li>The backend does not persist user content. Rate-limit counters expire after one minute. Operational logs do not contain user text.</li>
+  <li>Uninstalling the app removes all encrypted sessions and local settings.</li>
+</ul>
+
+<h2>7. Minors</h2>
+<p>Confessio IA is designed for adults. It is not directed to children under 13 and does not knowingly collect data from minors.</p>
+
+<h2>8. Mandatory limits</h2>
+<p>Confessio IA <strong>does not</strong> replace sacramental confession, psychological therapy, psychiatric consultation, jurisdiction-specific legal advice, personalized financial advice, or emergency services. These restrictions are built into the product engine and its output auditor.</p>
+
+<h2>9. Changes</h2>
+<p>If this policy changes materially, we will publish the new version at the same URL before it takes effect and update the "Last updated" date.</p>
+
+<h2>10. Contact</h2>
+<p>For questions, data rights requests, or to report an issue, write to the contact email listed on the Google Play listing.</p>
+</body>
+</html>
